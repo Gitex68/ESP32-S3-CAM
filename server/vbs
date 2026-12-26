@@ -8,9 +8,8 @@ Set fso = CreateObject("Scripting.FileSystemObject")
 ' MODIFIE ICI le chemin réel vers le dossier contenant app.py
 appDir = "C:\Chemin\Vers\Ton\Projet"
 
-' MODIFIE ICI si besoin (ex: venv\Scripts\pythonw.exe ou chemin complet pythonw.exe)
+' MODIFIE ICI si besoin (chemin complet vers pythonw.exe ou ton .venv\Scripts\pythonw.exe)
 pythonExe = "pythonw.exe"
-' pythonExe = appDir & "\.venv\Scripts\pythonw.exe"
 
 appPath = appDir & "\app.py"
 
@@ -20,8 +19,5 @@ End If
 
 WshShell.CurrentDirectory = appDir
 
-' 0 = fenêtre cachée ; False = n'attend pas la fin du processus
+' Lance uniquement le serveur Flask en arrière-plan
 WshShell.Run """" & pythonExe & """ """ & appPath & """", 0, False
-
-WScript.Sleep 2500
-WshShell.Run "http://127.0.0.1:5000", 0, False
