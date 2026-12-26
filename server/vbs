@@ -1,13 +1,27 @@
+Option Explicit
+
+Dim WshShell, fso, appDir, pythonExe, appPath
+
 Set WshShell = CreateObject("WScript.Shell")
+Set fso = CreateObject("Scripting.FileSystemObject")
 
-' Se placer dans le dossier du script
-WshShell.CurrentDirectory = CreateObject("Scripting.FileSystemObject").GetParentFolderName(WScript.ScriptFullName)
+' MODIFIE ICI le chemin réel vers le dossier contenant app.py
+appDir = "C:\Chemin\Vers\Ton\Projet"
 
-' Lancer le serveur Python en arriere-plan (sans fenetre)
-WshShell.Run "python app.py", 0, False
+' MODIFIE ICI si besoin (ex: venv\Scripts\pythonw.exe ou chemin complet pythonw.exe)
+pythonExe = "pythonw.exe"
+' pythonExe = appDir & "\.venv\Scripts\pythonw.exe"
 
-' Petite pause pour laisser le serveur demarrer
-WScript.Sleep 2000
+appPath = appDir & "\app.py"
 
-' Ouvrir la page web dans le navigateur par defaut
-WshShell.Run "http://192.168.1.20:5000", 0, False
+If Not fso.FileExists(appPath) Then
+    WScript.Quit 1
+End If
+
+WshShell.CurrentDirectory = appDir
+
+' 0 = fenêtre cachée ; False = n'attend pas la fin du processus
+WshShell.Run """" & pythonExe & """ """ & appPath & """", 0, False
+
+WScript.Sleep 2500
+WshShell.Run "http://127.0.0.1:5000", 0, False
